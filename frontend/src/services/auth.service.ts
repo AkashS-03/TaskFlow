@@ -1,0 +1,47 @@
+import { api } from '@/lib/api';
+import type { User } from '@/types';
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface UpdateProfilePayload {
+  name?: string;
+  email?: string;
+  currentPassword?: string;
+  newPassword?: string;
+}
+
+export const authService = {
+  async register(payload: RegisterPayload): Promise<User> {
+    const { data } = await api.post<{ user: User }>('/auth/register', payload);
+    return data.user;
+  },
+
+  async login(payload: LoginPayload): Promise<User> {
+    const { data } = await api.post<{ user: User }>('/auth/login', payload);
+    return data.user;
+  },
+
+  async logout(): Promise<void> {
+    await api.post('/auth/logout');
+  },
+
+  async getMe(): Promise<User> {
+    const { data } = await api.get<{ user: User }>('/auth/me');
+    return data.user;
+  },
+
+  async updateProfile(payload: UpdateProfilePayload): Promise<User> {
+    const { data } = await api.put<{ user: User }>('/auth/me', payload);
+    return data.user;
+  },
+};
+

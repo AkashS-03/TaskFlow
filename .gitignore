@@ -1,0 +1,14 @@
+# TaskFlow Workspace
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
