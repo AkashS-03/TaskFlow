@@ -1,14 +1,16 @@
 import axios from 'axios';
 
-const rawApiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const rawApiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/+$/, '');
 
 export const API_BASE_URL = rawApiUrl
-  ? `${rawApiUrl.replace(/\/+$/, '')}/api`
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
   : '/api';
 
 export const SOCKET_BASE_URL =
-  (import.meta.env.VITE_SOCKET_URL as string | undefined)?.trim() ||
-  (rawApiUrl ? rawApiUrl.replace(/\/+$/, '') : '');
+  (import.meta.env.VITE_SOCKET_URL as string | undefined)?.trim().replace(/\/+$/, '') ||
+  (rawApiUrl ? rawApiUrl.replace(/\/api$/, '') : '');
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
