@@ -6,7 +6,7 @@ services:
     region: singapore
     rootDir: backend
     buildCommand: npm install --include=dev && npm run prisma:generate && npm run build
-    startCommand: npm run prisma:migrate:deploy && npm start
+    startCommand: sh -c "npx prisma migrate resolve --rolled-back 20261212000000_init || true; npm run prisma:migrate:deploy && npm start"
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
